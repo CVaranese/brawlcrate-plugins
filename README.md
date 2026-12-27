@@ -1,9 +1,37 @@
 # brawlcrate-plugins
 
-BrawlCrate loaders (IronPython, BrawlAPI) by Chris Varanese for porting Brawl / Project+ fighters to other games
-(made for a Rivals of Aether 2 port of P+ Captain Falcon). Each adds a right-click menu item in BrawlCrate.
+BrawlCrate loaders (IronPython, BrawlAPI) by Chris Varanese. Each adds a right-click menu item in BrawlCrate.
+
+- **Rivals Export**: for porting Brawl / Project+ fighters to other games (made for a Rivals of Aether 2 port of P+
+  Captain Falcon).
+- **Tracklist**: for editing a Project+ build's music.
 
 If these loaders are useful to you, a ⭐ on the repo helps other modders find them.
+
+## Tracklist
+
+| Loader | Right-click on | Menu item (under **Plugins**) | Does |
+|---|---|---|---|
+| `Loaders/Tracklist/rename_song_and_file.py` | a song in a `.tlst` | **Rename song + file...** | changes the title, renames the `.brstm` in Windows and points every tracklist that uses it at the new name |
+| `Loaders/Tracklist/bulk_volume.py` | one or more songs, one or more tracklists, or an opened tracklist folder | **Change volume...** | sets every song to one volume (0-127), raises / lowers them by an amount, or scales them by a percentage |
+
+**Rename song + file**
+- The file is named after the title by default, minus the characters Windows doesn't allow; untick the box to give it
+  another name. The `_b` pinch version of the song is renamed too.
+- P+ shares many songs between stages, so all tracklists in the folders next to `strm` (`sound/tracklist` and
+  `sound/netplaylist`) are updated and **saved right away**. If a step fails, everything is put back.
+- Other tracklists get the new title only where they used the same old title. The ones left alone are listed.
+- Song already renamed in Windows? Untick the box and type the file's new name: the tracklists are pointed at it.
+- Songs that are on the Brawl disc have no file to rename, so only their title changes.
+
+**Change volume**
+- Nothing is written until you save in BrawlCrate.
+- For a whole build, open the `sound/tracklist` folder in BrawlCrate and right-click it. `sound/netplaylist` holds
+  separate copies of the same tracklists for netplay: do the same there.
+- After changing several tracklists at once, their songs have no audio preview until you reopen the folder (loading
+  every song of a build would run BrawlCrate out of memory).
+
+## Rivals Export
 
 | Loader | Right-click on | Menu item | Writes |
 |---|---|---|---|
@@ -16,17 +44,17 @@ Output goes to BrawlCrate's working folder (`./`), normally the folder `BrawlCra
 ## Requirements
 
 - BrawlCrate v0.42 (tested). The loaders use f-strings, so they need BrawlCrate's IronPython 3.
-- markymawk's [BrawlCratePlugins](https://github.com/markymawk/BrawlCratePlugins): the loaders import its
+- For Rivals Export only: markymawk's [BrawlCratePlugins](https://github.com/markymawk/BrawlCratePlugins): the loaders import its
   `Lib/mawwwkLib.py` (`getBones`, `transX` / `transY` / `transZ`). Subscribe to it first (same steps as below).
 
 ## Install
 
 1. In BrawlCrate: **Tools > Settings > Updater > Manage Subscriptions**, add
    `https://github.com/CVaranese/brawlcrate-plugins`.
-2. BrawlCrate downloads the latest release into `BrawlAPI\Loaders\Rivals Export\`. Accept the prompt to enable the
+2. BrawlCrate downloads the latest release into `BrawlAPI\Loaders\`. Accept the prompt to enable the
    new loaders (they start disabled otherwise), then restart BrawlCrate: loaders run once at startup.
 
-Manual install: copy `Loaders/Rivals Export/` into `<BrawlCrate folder>\BrawlAPI\Loaders\` and restart.
+Manual install: copy the folders in `Loaders/` into `<BrawlCrate folder>\BrawlAPI\Loaders\` and restart.
 If you installed older copies by hand (e.g. in `BrawlAPI\Loaders\Animations\`), delete them, or every menu item
 shows up twice.
 
