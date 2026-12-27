@@ -2,6 +2,12 @@
 
 Each version is a GitHub Release with the same tag; BrawlCrate subscribers update when a new release is published.
 
+## v1.2.0 (2026-12-27)
+
+- New: `Shrink songs...` on songs, tracklists or a whole tracklist folder. Lists what can be saved per song, then
+  shortens loops that contain the same music more than once and converts songs above 32 kHz to 32 kHz. Keeps the
+  originals in `sound/strm_originals`.
+
 ## v1.1.0 (2026-12-27)
 
 - New: `Rename song + file...` on a song in a tracklist. Changes the title, renames the `.brstm` (and its `_b` pinch
